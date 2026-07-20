@@ -1,0 +1,53 @@
+{
+    "details": {
+        "name": "Gruvbox",
+        "description": "Gruvbox!",
+        "author": "fleeym",
+        "renderer": 0,
+        "layout": 0,
+        "style": 3,
+        "schema": 1
+    },
+    "blur": {
+        "blurEnabled": false,
+        "blurSpeed": 0.30000001192092896,
+        "blurRadius": 1
+    },
+    "other": {
+        "uiScale": 1,
+        "font": "Rubik",
+        "fontSize": 17,
+        "borderSize": 0.5,
+        "framePadding": 3,
+        "frameRounding": 4,
+        "windowMargin": 4,
+        "windowRounding": 5,
+        "windowPadding": 4,
+        "verticalSpacing": 5,
+        "horizontalSpacing": 12,
+        "verticalInnerSpacing": 6,
+        "horizontalInnerSpacing": 8,
+        "indentSpacing": 25
+    },
+    "colors": {
+        "backgroundColor": "282828FF",
+        "frameBackground": "3C3836FF",
+        "foregroundColor": "EBDBB2FF",
+        "disabledColor": "928374FF",
+        "searchedColor": "83A598FF",
+        "borderColor": "A89984FF",
+        "titleBackgroundColor": "504945FF",
+        "titleForegroundColor": "FBF1C7FF",
+        "checkboxBackgroundColor": "3C3836FF",
+        "checkboxCheckmarkColor": "D79921FF",
+        "checkboxForegroundColor": "FBF1C7FF",
+        "buttonBackgroundColor": "504945FF",
+        "buttonForegroundColor": "EBDBB2FF",
+        "buttonDisabledColor": "282828FF",
+        "buttonDisabledForeground": "665C54FF",
+        "buttonHoveredColor": "665C54FF",
+        "buttonHoveredForeground": "FF0000FF",
+        "buttonActivatedColor": "665C54FF",
+        "buttonActiveForeground": "FABD2FFF"
+    }
+}

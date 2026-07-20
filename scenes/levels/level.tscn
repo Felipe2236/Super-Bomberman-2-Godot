@@ -1,0 +1,358 @@
+[gd_scene format=4 uid="uid://bpc234qjwu8o5"]
+
+[ext_resource type="PackedScene" uid="uid://djrwv458o10lh" path="res://scenes/characters/player/player.tscn" id="1_377w7"]
+[ext_resource type="Texture2D" uid="uid://b32sbiddy1ple" path="res://graphics/levels/tilesets/59912.png" id="1_bovvr"]
+[ext_resource type="Script" uid="uid://bis475a3almdc" path="res://scenes/levels/level.gd" id="1_xb4v1"]
+[ext_resource type="TileSet" uid="uid://b3c8xhknfidck" path="res://resources/tile_sets/world_1.tres" id="3_rmjfq"]
+[ext_resource type="PackedScene" uid="uid://b5jyei7kdu0fp" path="res://scenes/objects/exit/exit.tscn" id="4_mbbpy"]
+[ext_resource type="PackedScene" uid="uid://oaxy7f73jk0i" path="res://scenes/objects/button/button.tscn" id="5_8iyoh"]
+[ext_resource type="AudioStream" uid="uid://dq5wwuhehe3gp" path="res://audio/SFX/Bomb Explodes.wav" id="5_urvlt"]
+[ext_resource type="PackedScene" uid="uid://dh0iwlm36qmeb" path="res://scenes/characters/enemies/chicken/chicken.tscn" id="6_7pb6i"]
+[ext_resource type="AudioStream" uid="uid://d1an01bjfug4m" path="res://audio/SFX/Item Get.wav" id="6_d4w6o"]
+[ext_resource type="PackedScene" uid="uid://cjvuh7dwotvxe" path="res://scenes/objects/chest/chest.tscn" id="7_mbbpy"]
+[ext_resource type="AudioStream" uid="uid://b7iunff8vkeq7" path="res://audio/SFX/Stage Clear.wav" id="8_ouxo3"]
+[ext_resource type="AudioStream" uid="uid://c8eg5bo04b8gf" path="res://audio/SFX/Exit Opens.wav" id="9_icy5c"]
+[ext_resource type="PackedScene" uid="uid://coy376f0igx5r" path="res://scenes/objects/dynamite/dynamite.tscn" id="10_mq31s"]
+[ext_resource type="AudioStream" uid="uid://f4ewvstxksk6" path="res://audio/SFX/Enemy Dies.wav" id="12_xfk5q"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2cq8"]
+texture = ExtResource("1_bovvr")
+margins = Vector2i(1, 1)
+separation = Vector2i(1, 1)
+7:1/animation_columns = 2
+7:1/animation_frame_0/duration = 0.45
+7:1/animation_frame_1/duration = 0.45
+7:1/0 = 0
+5:0/0 = 0
+6:1/0 = 0
+6:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:6/0 = 0
+3:2/animation_columns = 2
+3:2/animation_frame_0/duration = 0.45
+3:2/animation_frame_1/duration = 0.45
+3:2/0 = 0
+1:3/0 = 0
+1:4/animation_columns = 2
+1:4/animation_frame_0/duration = 0.45
+1:4/animation_frame_1/duration = 0.45
+1:4/0 = 0
+3:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_xb4v1"]
+sources/1 = SubResource("TileSetAtlasSource_b2cq8")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rmjfq"]
+texture = ExtResource("1_bovvr")
+margins = Vector2i(1, 1)
+separation = Vector2i(1, 1)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+2:3/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:5/0 = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:4/0 = 0
+8:4/0 = 0
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:4/0 = 0
+9:3/0 = 0
+10:4/0 = 0
+10:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:4/0 = 0
+12:4/0 = 0
+12:5/0 = 0
+12:6/0 = 0
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, 8, 0, 8, 8, -8, 8)
+8:2/0 = 0
+8:3/0 = 0
+3:4/0 = 0
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:2/0 = 0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:2/0 = 0
+12:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:2/0 = 0
+11:3/0 = 0
+10:3/0 = 0
+10:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:3/0 = 0
+12:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:1/0 = 0
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:1/0 = 0
+12:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:0/0 = 0
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_7pb6i"]
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_rmjfq")
+
+[node name="Level" type="Node2D" unique_id=10197688]
+script = ExtResource("1_xb4v1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1548191611]
+visible = false
+z_index = -3
+offset_left = 392.0
+offset_top = 136.0
+offset_right = 1160.0
+offset_bottom = 776.0
+color = Color(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1132622327]
+position = Vector2(744, 421)
+
+[node name="Layers" type="Node2D" parent="." unique_id=34736700]
+
+[node name="BackgroundLayer" type="TileMapLayer" parent="Layers" unique_id=949477462]
+z_index = -3
+tile_map_data = PackedByteArray("AAAqABIAAQAHAAEAAAArABIAAQAHAAEAAAAsABIAAQAHAAEAAAAtABIAAQAHAAEAAAAuABIAAQAHAAEAAAAvABIAAQAHAAEAAAAwABIAAQAHAAEAAAAwABMAAQAHAAEAAAAwABQAAQAHAAEAAAAvABQAAQAHAAEAAAAuABQAAQAHAAEAAAAtABQAAQAHAAEAAAAsABQAAQAHAAEAAAArABQAAQAHAAEAAAAqABQAAQAHAAEAAAAqABMAAQAHAAEAAAArABMAAQAHAAEAAAAsABMAAQAHAAEAAAAtABMAAQAHAAEAAAAuABMAAQAHAAEAAAAvABMAAQAHAAEAAAA1ABMAAQAFAAAAAAA1ABQAAQAFAAEAAAA2ABMAAQAGAAAAAAA2ABQAAQAGAAEAAAA2ABUAAQAFAAIAABA2ABYAAQAFAAMAABA2ABcAAQAFAAQAABAxABIAAQAHAAEAAAAyABIAAQAHAAEAAAAzABIAAQAHAAEAAAA0ABIAAQAHAAEAAAA0ABMAAQAHAAEAAAAzABMAAQAHAAEAAAAyABMAAQAHAAEAAAAxABMAAQAHAAEAAAA1ABIAAQAHAAEAAAA2ABIAAQAHAAEAAAA3ABIAAQAHAAEAAAA3ABMAAQAHAAEAAAA3ABQAAQAHAAEAAAA3ABUAAQAHAAEAAAA3ABYAAQAHAAEAAAA3ABcAAQAHAAEAAAAoABcAAQABAAAAAAAqABcAAQABAAAAAAAsABcAAQABAAAAAAAuABcAAQABAAAAAAAwABYAAQACAAAAAAAwABcAAQABAAAAAAAwABgAAQABAAAAAAAyABgAAQACAAAAAAAxABgAAQACAAAAAAAzABgAAQACAAAAAAAoABYAAQACAAAAAAAqABYAAQACAAAAAAAsABYAAQACAAAAAAAuABYAAQACAAAAAAA0ABcAAQABAAAAAAA0ABgAAQABAAAAAAA0ABYAAQACAAAAAAAyABkAAQABAAAAAAAxABkAAQACAAAAAAAzABkAAQACAAAAAAA0ABkAAQABAAAAAAApABcAAQACAAAAAAArABcAAQACAAAAAAAtABcAAQACAAAAAAAwABkAAQABAAAAAAAvABcAAQABAAAAAAAvABkAAQACAAAAAAAtABkAAQACAAAAAAArABkAAQACAAAAAAApABkAAQACAAAAAAAoABkAAQABAAAAAAAoABgAAQABAAAAAAAqABgAAQABAAAAAAAqABkAAQABAAAAAAAsABkAAQABAAAAAAAuABkAAQABAAAAAAAsABgAAQABAAAAAAAuABgAAQABAAAAAAApABsAAQACAAAAAAAqABsAAQACAAAAAAArABsAAQACAAAAAAAsABsAAQACAAAAAAAtABsAAQACAAAAAAAuABsAAQACAAAAAAAvABsAAQACAAAAAAAwABsAAQACAAAAAAAxABsAAQACAAAAAAAyABsAAQACAAAAAAAzABsAAQACAAAAAAAqABwAAQABAAAAAAAsABwAAQABAAAAAAAuABwAAQABAAAAAAAwABwAAQABAAAAAAAyABwAAQABAAAAAAApAB0AAQACAAAAAAArAB0AAQACAAAAAAAtAB0AAQACAAAAAAAvAB0AAQACAAAAAAAxAB0AAQACAAAAAAAzAB0AAQACAAAAAAAqAB0AAQABAAAAAAAsAB0AAQABAAAAAAAuAB0AAQABAAAAAAAwAB0AAQABAAAAAAAyAB0AAQABAAAAAAAwAB4AAQABAAAAAAAuAB4AAQABAAAAAAAsAB4AAQABAAAAAAAqAB4AAQABAAAAAAAyAB4AAQABAAAAAAAoAB8AAQACAAAAAAApAB8AAQACAAAAAAArAB8AAQACAAAAAAAtAB8AAQACAAAAAAAvAB8AAQACAAAAAAAxAB8AAQACAAAAAAAzAB8AAQACAAAAAAA0AB8AAQACAAAAAAAyAB8AAQABAAAAAAAwAB8AAQABAAAAAAAuAB8AAQABAAAAAAAsAB8AAQABAAAAAAAqAB8AAQABAAAAAAAmABUAAQAFAAIAAAAmABMAAQAFAAAAAAAmABQAAQAFAAEAAAAnABMAAQAGAAAAAAAnABQAAQAGAAEAAAAoABMAAQAHAAEAAAAoABQAAQAHAAEAAAApABQAAQAHAAEAAAApABMAAQAHAAEAAAApABIAAQAHAAEAAAAoABIAAQAHAAEAAAAnABIAAQAHAAEAAAAmABIAAQAHAAEAAAAlABIAAQAHAAEAAAAlABMAAQAHAAEAAAAlABQAAQAHAAEAAAAlABUAAQAHAAEAAAAmABYAAQAFAAMAAAAmABcAAQAFAAQAAAAlABYAAQAHAAEAAAAlABcAAQAHAAEAAAA0ABQAAQAHAAEAAAAlABgAAQAHAAEAAAAlABkAAQAHAAEAAAAlABoAAQAHAAEAAAAlABsAAQAHAAEAAAAlABwAAQAHAAEAAAAlAB0AAQAHAAEAAAAlAB4AAQAHAAEAAAAlAB8AAQAHAAEAAAAlACAAAQAHAAEAAAAlACEAAQAHAAEAAAAmACAAAQAFAAEAAAAmACEAAQAHAAEAAAAnACAAAQAGAAEAAAAnACEAAQAHAAEAAAAoACEAAQAHAAEAAAApACEAAQAHAAEAAAAqACEAAQAHAAEAAAArACEAAQAHAAEAAAAsACEAAQAHAAEAAAAtACEAAQAHAAEAAAAuACEAAQAHAAEAAAAvACEAAQAHAAEAAAAwACEAAQAHAAEAAAAxACEAAQAHAAEAAAAyACEAAQAHAAEAAAAzACEAAQAHAAEAAAA0ACEAAQAHAAEAAAA1ACEAAQAHAAEAAAA2ACEAAQAHAAEAAAA3ABgAAQAHAAEAAAA3ABkAAQAHAAEAAAA3ABoAAQAHAAEAAAA3ABsAAQAHAAEAAAA3ABwAAQAHAAEAAAA3AB0AAQAHAAEAAAA3AB4AAQAHAAEAAAA3AB8AAQAHAAEAAAA3ACAAAQAHAAEAAAA3ACEAAQAHAAEAAAAlACIAAQAHAAEAAAAmACIAAQAHAAEAAAAnACIAAQAHAAEAAAAoACIAAQAHAAEAAAApACIAAQAHAAEAAAAqACIAAQAHAAEAAAArACIAAQAHAAEAAAAsACIAAQAHAAEAAAAtACIAAQAHAAEAAAAuACIAAQAHAAEAAAAvACIAAQAHAAEAAAAwACIAAQAHAAEAAAAxACIAAQAHAAEAAAAyACIAAQAHAAEAAAAzACIAAQAHAAEAAAA0ACIAAQAHAAEAAAA1ACIAAQAHAAEAAAA2ACIAAQAHAAEAAAA3ACIAAQAHAAEAAAAnABwAAQAAAAYAAAAnAB0AAQADAAIAAAAmABsAAQABAAMAAAAmAB0AAQABAAMAAAAmABwAAQABAAQAAAAmAB4AAQABAAQAAAAmAB8AAQAFAAAAAAA2AB8AAQAGAAAAAAA2ABsAAQABAAMAAAA2AB0AAQABAAMAAAA2ABwAAQABAAQAAAA2AB4AAQABAAQAAAA1ABwAAQADAAYAAAA1AB0AAQADAAIAAAAmABoAAQAHAAEAAAAmABkAAQAHAAEAAAAmABgAAQAHAAEAAAA2ABoAAQAHAAEAAAA2ABkAAQAHAAEAAAA2ABgAAQAHAAEAAAA1ACAAAQAGAAEAABA2ACAAAQAFAAEAABA=")
+tile_set = SubResource("TileSet_xb4v1")
+
+[node name="StairsLayer" type="TileMapLayer" parent="Layers" unique_id=921248777]
+tile_map_data = PackedByteArray("AAAqABoAAAACAAUAAAAyABoAAAACAAUAAAA=")
+tile_set = ExtResource("3_rmjfq")
+
+[node name="MainLayer" type="TileMapLayer" parent="Layers" unique_id=287502651]
+z_index = -1
+tile_map_data = PackedByteArray("AAAtABwAAAAAAAAAAAAvABwAAAAAAAAAAAAvAB4AAAAAAAAAAAAtAB4AAAAAAAAAAAArABwAAAAAAAAAAAApABwAAAAAAAAAAAApAB4AAAAAAAAAAAArAB4AAAAAAAAAAAAxABwAAAAAAAAAAAAzAB4AAAAAAAAAAAAxAB4AAAAAAAAAAAAvABgAAAAAAAAAAAAvABYAAAAAAAAAAAAtABYAAAAAAAAAAAArABYAAAAAAAAAAAArABgAAAAAAAAAAAAtABgAAAAAAAAAAAAzABwAAAAAAAAAAAApABUAAAAHAAIAAAAqABUAAAAHAAIAAAArABUAAAAHAAIAAAAsABUAAAAHAAIAAAAtABUAAAAHAAIAAAAuABUAAAAHAAIAAAAvABUAAAAHAAIAAAAwABUAAAAHAAIAAAA0ABUAAAAHAAIAAAA1ABUAAAAGAAIAABA1ABYAAAAGAAMAABA1ABcAAAAGAAMAABA1ABgAAAAGAAMAABA1ABkAAAAGAAMAABA0ABoAAAAEAAUAAAAzABoAAAADAAUAAAAxABoAAAABAAUAAAAwABoAAAAEAAUAAAAvABoAAAAEAAUAAAAuABoAAAAEAAUAAAAtABoAAAAEAAUAAAApABoAAAABAAUAAAArABoAAAADAAUAAAAsABoAAAAEAAUAAAAnABkAAAAGAAMAAAAoAB0AAAAAAAQAAAAoAB4AAAAFAAUAAAAnAB4AAAACAAIAAAApACAAAAAIAAQAAAArACAAAAAIAAQAAAAtACAAAAAIAAQAAAAvACAAAAAIAAQAAAAxACAAAAAIAAQAAAAzACAAAAAIAAQAAAA0ACAAAAAKAAQAAAAyACAAAAAKAAQAAAAwACAAAAAKAAQAAAAuACAAAAAKAAQAAAAsACAAAAAKAAQAAAAqACAAAAAKAAQAAAA1AB8AAAAFAAYAABA1AB4AAAACAAIAABA0AB4AAAAFAAUAABA0AB0AAAAAAAQAABA0ABwAAAAAAAQAABA0ABsAAAABAAEAABA1ABsAAAAAAAUAABA1ABoAAAABAAIAABAnABcAAAAGAAMAAAAnABYAAAAGAAMAAAApABYAAAAAAAAAAAApABgAAAAAAAAAAAAoABsAAAABAAEAAAAnABgAAAAGAAMAAAAnABoAAAABAAIAAAAoABoAAAAEAAUAAAAnABUAAAAGAAIAAAAoABUAAAAHAAIAAAAoABwAAAAAAAQAAAAnABsAAAAAAAUAAAAnAB8AAAAFAAYAAAAoACAAAAAKAAQAAAAxABYAAAAKAAIAAAAxABcAAAAKAAMAAAAyABYAAAALAAIAAAAyABcAAAALAAMAAAAzABYAAAAMAAIAAAAzABcAAAAMAAMAAAAxABgAAAAAAAAAAAAzABgAAAAAAAAAAAAxABQAAAAKAAAAAAAxABUAAAAKAAEAAAAyABQAAAALAAAAAAAyABUAAAALAAEAAAAzABQAAAAMAAAAAAAzABUAAAAMAAEAAAA=")
+tile_set = SubResource("TileSet_7pb6i")
+
+[node name="Objects" type="Node2D" parent="." unique_id=801513733]
+y_sort_enabled = true
+
+[node name="PlayerBombs" type="Node2D" parent="Objects" unique_id=768617305]
+
+[node name="PowerUps" type="Node2D" parent="Objects" unique_id=1810678231]
+
+[node name="DestructibleObjects" type="Node2D" parent="Objects" unique_id=1819714830]
+
+[node name="Chest" parent="Objects/DestructibleObjects" unique_id=1893971387 instance=ExtResource("7_mbbpy")]
+position = Vector2(712, 360)
+content = "bomb"
+
+[node name="Chest2" parent="Objects/DestructibleObjects" unique_id=954076094 instance=ExtResource("7_mbbpy")]
+position = Vector2(648, 360)
+
+[node name="Chest3" parent="Objects/DestructibleObjects" unique_id=1695992137 instance=ExtResource("7_mbbpy")]
+position = Vector2(680, 360)
+
+[node name="Chest4" parent="Objects/DestructibleObjects" unique_id=803166652 instance=ExtResource("7_mbbpy")]
+position = Vector2(664, 408)
+content = "flame"
+
+[node name="Chest5" parent="Objects/DestructibleObjects" unique_id=1919040830 instance=ExtResource("7_mbbpy")]
+position = Vector2(712, 392)
+
+[node name="Chest6" parent="Objects/DestructibleObjects" unique_id=1090184634 instance=ExtResource("7_mbbpy")]
+position = Vector2(744, 360)
+
+[node name="Chest7" parent="Objects/DestructibleObjects" unique_id=1414600352 instance=ExtResource("7_mbbpy")]
+position = Vector2(760, 376)
+
+[node name="Chest8" parent="Objects/DestructibleObjects" unique_id=579731991 instance=ExtResource("7_mbbpy")]
+position = Vector2(760, 408)
+
+[node name="Chest9" parent="Objects/DestructibleObjects" unique_id=1400882624 instance=ExtResource("7_mbbpy")]
+position = Vector2(840, 376)
+
+[node name="Chest10" parent="Objects/DestructibleObjects" unique_id=886493494 instance=ExtResource("7_mbbpy")]
+position = Vector2(840, 392)
+content = "remote_bomb"
+
+[node name="Chest11" parent="Objects/DestructibleObjects" unique_id=1978454073 instance=ExtResource("7_mbbpy")]
+position = Vector2(792, 440)
+
+[node name="Chest12" parent="Objects/DestructibleObjects" unique_id=1177803857 instance=ExtResource("7_mbbpy")]
+position = Vector2(760, 440)
+
+[node name="Chest13" parent="Objects/DestructibleObjects" unique_id=844738981 instance=ExtResource("7_mbbpy")]
+position = Vector2(776, 440)
+content = "bomb"
+
+[node name="Chest14" parent="Objects/DestructibleObjects" unique_id=587864812 instance=ExtResource("7_mbbpy")]
+position = Vector2(776, 456)
+
+[node name="Chest15" parent="Objects/DestructibleObjects" unique_id=1424937263 instance=ExtResource("7_mbbpy")]
+position = Vector2(776, 472)
+
+[node name="Chest16" parent="Objects/DestructibleObjects" unique_id=801721874 instance=ExtResource("7_mbbpy")]
+position = Vector2(776, 488)
+
+[node name="Chest17" parent="Objects/DestructibleObjects" unique_id=1519778895 instance=ExtResource("7_mbbpy")]
+position = Vector2(744, 488)
+
+[node name="Chest18" parent="Objects/DestructibleObjects" unique_id=1363715203 instance=ExtResource("7_mbbpy")]
+position = Vector2(712, 488)
+
+[node name="Chest19" parent="Objects/DestructibleObjects" unique_id=1675361755 instance=ExtResource("7_mbbpy")]
+position = Vector2(712, 472)
+content = "flame"
+
+[node name="Chest20" parent="Objects/DestructibleObjects" unique_id=1528691985 instance=ExtResource("7_mbbpy")]
+position = Vector2(712, 456)
+
+[node name="Chest21" parent="Objects/DestructibleObjects" unique_id=473029293 instance=ExtResource("7_mbbpy")]
+position = Vector2(712, 440)
+
+[node name="Chest22" parent="Objects/DestructibleObjects" unique_id=1662416959 instance=ExtResource("7_mbbpy")]
+position = Vector2(728, 440)
+content = " "
+
+[node name="Chest23" parent="Objects/DestructibleObjects" unique_id=6359870 instance=ExtResource("7_mbbpy")]
+position = Vector2(696, 440)
+content = "flame"
+
+[node name="Chest24" parent="Objects/DestructibleObjects" unique_id=1387166662 instance=ExtResource("7_mbbpy")]
+position = Vector2(648, 504)
+
+[node name="Chest25" parent="Objects/DestructibleObjects" unique_id=1675527629 instance=ExtResource("7_mbbpy")]
+position = Vector2(664, 504)
+
+[node name="Chest26" parent="Objects/DestructibleObjects" unique_id=1128782858 instance=ExtResource("7_mbbpy")]
+position = Vector2(680, 504)
+content = "bomb"
+
+[node name="Chest27" parent="Objects/DestructibleObjects" unique_id=302517737 instance=ExtResource("7_mbbpy")]
+position = Vector2(840, 504)
+
+[node name="Chest28" parent="Objects/DestructibleObjects" unique_id=1018906491 instance=ExtResource("7_mbbpy")]
+position = Vector2(824, 504)
+content = "spiked_bomb"
+
+[node name="Chest29" parent="Objects/DestructibleObjects" unique_id=2118641382 instance=ExtResource("7_mbbpy")]
+position = Vector2(808, 504)
+
+[node name="Buttons" type="Node2D" parent="Objects" unique_id=1766082871]
+
+[node name="Button" parent="Objects/Buttons" unique_id=198186250 instance=ExtResource("5_8iyoh")]
+position = Vector2(840, 360)
+
+[node name="Button2" parent="Objects/Buttons" unique_id=1050092162 instance=ExtResource("5_8iyoh")]
+position = Vector2(776, 360)
+
+[node name="Button3" parent="Objects/Buttons" unique_id=753897586 instance=ExtResource("5_8iyoh")]
+position = Vector2(824, 472)
+
+[node name="Button4" parent="Objects/Buttons" unique_id=735467498 instance=ExtResource("5_8iyoh")]
+position = Vector2(824, 440)
+
+[node name="Door" type="Node2D" parent="Objects" unique_id=528120766]
+
+[node name="Exit" parent="Objects/Door" unique_id=1331437348 instance=ExtResource("4_mbbpy")]
+position = Vector2(808, 369)
+
+[node name="Enemies" type="Node2D" parent="Objects" unique_id=203204485]
+
+[node name="Chicken" parent="Objects/Enemies" unique_id=1582554726 node_paths=PackedStringArray("main_layer", "level_destructible_objects") instance=ExtResource("6_7pb6i")]
+position = Vector2(696, 472)
+main_layer = NodePath("../../../Layers/MainLayer")
+level_destructible_objects = NodePath("../../DestructibleObjects")
+
+[node name="Chicken2" parent="Objects/Enemies" unique_id=780415949 node_paths=PackedStringArray("main_layer", "level_destructible_objects") instance=ExtResource("6_7pb6i")]
+position = Vector2(648, 408)
+main_layer = NodePath("../../../Layers/MainLayer")
+level_destructible_objects = NodePath("../../DestructibleObjects")
+
+[node name="Chicken3" parent="Objects/Enemies" unique_id=830572465 node_paths=PackedStringArray("main_layer", "level_destructible_objects") instance=ExtResource("6_7pb6i")]
+position = Vector2(792, 472)
+main_layer = NodePath("../../../Layers/MainLayer")
+level_destructible_objects = NodePath("../../DestructibleObjects")
+
+[node name="Chicken3" parent="Objects/Enemies/Chicken3" unique_id=942847724 node_paths=PackedStringArray("main_layer", "level_destructible_objects") instance=ExtResource("6_7pb6i")]
+position = Vector2(792, 472)
+main_layer = NodePath("../../../../Layers/MainLayer")
+level_destructible_objects = NodePath("../../../DestructibleObjects")
+
+[node name="Player" parent="Objects" unique_id=1537814972 instance=ExtResource("1_377w7")]
+position = Vector2(744, 472)
+
+[node name="PlayerSnap" type="Marker2D" parent="Objects" unique_id=922886309]
+position = Vector2(807, 375)
+
+[node name="Dynamite" parent="Objects" unique_id=1916111866 instance=ExtResource("10_mq31s")]
+position = Vector2(680, 408)
+
+[node name="Dynamite" parent="Objects/Dynamite" unique_id=1680752249 instance=ExtResource("10_mq31s")]
+position = Vector2(680, 408)
+
+[node name="Dynamite2" parent="Objects" unique_id=1047185227 instance=ExtResource("10_mq31s")]
+position = Vector2(680, 472)
+
+[node name="Dynamite" parent="Objects/Dynamite2" unique_id=557213036 instance=ExtResource("10_mq31s")]
+position = Vector2(680, 408)
+
+[node name="UI" type="Node2D" parent="." unique_id=278617186]
+
+[node name="Timers" type="Node2D" parent="." unique_id=1455793423]
+
+[node name="DoorTimer" type="Timer" parent="Timers" unique_id=350129309]
+wait_time = 0.52
+one_shot = true
+
+[node name="SFX" type="Node2D" parent="." unique_id=511419796]
+visible = false
+
+[node name="BombExplosion" type="AudioStreamPlayer2D" parent="SFX" unique_id=1408492434]
+visible = false
+stream = ExtResource("5_urvlt")
+bus = &"SFX"
+
+[node name="ItemGet" type="AudioStreamPlayer2D" parent="SFX" unique_id=100410099]
+stream = ExtResource("6_d4w6o")
+bus = &"SFX"
+
+[node name="StageClear" type="AudioStreamPlayer2D" parent="SFX" unique_id=421117146]
+stream = ExtResource("8_ouxo3")
+bus = &"SFX"
+
+[node name="ExitOpens" type="AudioStreamPlayer2D" parent="SFX" unique_id=494777089]
+stream = ExtResource("9_icy5c")
+bus = &"SFX"
+
+[node name="EnemyDies" type="AudioStreamPlayer2D" parent="SFX" unique_id=1298916871]
+stream = ExtResource("12_xfk5q")
+bus = &"SFX"
+
+[connection signal="timeout" from="Timers/DoorTimer" to="." method="_on_timer_timeout"]

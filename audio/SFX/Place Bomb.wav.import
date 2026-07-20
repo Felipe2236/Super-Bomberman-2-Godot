@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://l2wkmtcq1h3o"
+path="res://.godot/imported/Place Bomb.wav-ffadecd7734318c742edf3a73f57585a.sample"
+
+[deps]
+
+source_file="res://audio/SFX/Place Bomb.wav"
+dest_files=["res://.godot/imported/Place Bomb.wav-ffadecd7734318c742edf3a73f57585a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

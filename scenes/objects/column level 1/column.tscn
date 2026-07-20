@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://xakiafb64vrv"]
+
+[ext_resource type="Texture2D" uid="uid://b32sbiddy1ple" path="res://graphics/levels/tilesets/59912.png" id="1_editt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixehn"]
+size = Vector2(16, 16)
+
+[node name="Column" type="StaticBody2D" unique_id=796290150]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1733687343]
+texture = ExtResource("1_editt")
+region_enabled = true
+region_rect = Rect2(1, 1, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1294604965]
+shape = SubResource("RectangleShape2D_ixehn")

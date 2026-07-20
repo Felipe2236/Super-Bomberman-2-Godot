@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://br34j0no63cu7"]
+
+[ext_resource type="Script" uid="uid://sbtpgm5ckjww" path="res://scenes/objects/magnet/magnet.gd" id="1_02h6i"]
+[ext_resource type="Texture2D" uid="uid://b32sbiddy1ple" path="res://graphics/levels/tilesets/59912.png" id="2_rqchq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6n3sk"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqchq"]
+size = Vector2(15.99, 15.99)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ew3et"]
+resource_local_to_scene = true
+size = Vector2(16, 16)
+
+[node name="Magnet" type="StaticBody2D" unique_id=1191255800 groups=["Magnets"]]
+collision_layer = 514
+collision_mask = 0
+script = ExtResource("1_02h6i")
+magnet_range = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=82691533]
+texture = ExtResource("2_rqchq")
+region_enabled = true
+region_rect = Rect2(1, 120, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=366621908]
+visible = false
+shape = SubResource("RectangleShape2D_6n3sk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=10842732]
+visible = false
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=56389394]
+shape = SubResource("RectangleShape2D_rqchq")
+
+[node name="AttractionArea2D" type="Area2D" parent="." unique_id=1940061430]
+collision_layer = 1024
+collision_mask = 2048
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttractionArea2D" unique_id=859937435]
+shape = SubResource("RectangleShape2D_ew3et")
+debug_color = Color(0.54628974, 0.5655963, 0, 0.41960785)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="AttractionArea2D" to="." method="_on_attraction_area_2d_area_entered"]

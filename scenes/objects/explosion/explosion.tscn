@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://den1ehosktjih"]
+
+[ext_resource type="Script" uid="uid://b14jclcoaiurl" path="res://scenes/objects/explosion/explosion.gd" id="1_icki2"]
+[ext_resource type="SpriteFrames" uid="uid://mhu5egse1a6g" path="res://resources/explosion/explosion_center.tres" id="2_v72in"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v72in"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ys1qf"]
+resource_local_to_scene = true
+size = Vector2(16, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2wwp"]
+resource_local_to_scene = true
+size = Vector2(0, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_am40i"]
+resource_local_to_scene = true
+size = Vector2(0, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2fif"]
+resource_local_to_scene = true
+size = Vector2(16, 0)
+
+[node name="Explosion" type="Node2D" unique_id=1558964713 groups=["Explosions"]]
+script = ExtResource("1_icki2")
+
+[node name="AnimatedSprites" type="Node2D" parent="." unique_id=1127862578]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AnimatedSprites" unique_id=127794147]
+sprite_frames = ExtResource("2_v72in")
+
+[node name="Center" type="Area2D" parent="." unique_id=307139536 groups=["Explosions"]]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Center" unique_id=2132794521]
+shape = SubResource("RectangleShape2D_v72in")
+
+[node name="Up" type="Area2D" parent="." unique_id=1073995675 groups=["Explosions"]]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Up" unique_id=981700683]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_ys1qf")
+
+[node name="Left" type="Area2D" parent="." unique_id=1547498347 groups=["Explosions"]]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left" unique_id=1623874618]
+position = Vector2(-8, 0)
+shape = SubResource("RectangleShape2D_e2wwp")
+
+[node name="Right" type="Area2D" parent="." unique_id=410377095 groups=["Explosions"]]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right" unique_id=1430108215]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_am40i")
+
+[node name="Down" type="Area2D" parent="." unique_id=1629580989 groups=["Explosions"]]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Down" unique_id=1075819448]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_e2fif")

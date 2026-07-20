@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://cjvuh7dwotvxe"]
+
+[ext_resource type="Script" uid="uid://p3xavxbealtj" path="res://scenes/objects/chest/chest.gd" id="1_8pawo"]
+[ext_resource type="Texture2D" uid="uid://b32sbiddy1ple" path="res://graphics/levels/tilesets/59912.png" id="1_vmxm4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqprm"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(52, 1, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmxm4"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(1, 137, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pawo"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(18, 137, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umtkn"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(35, 137, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayji6"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(52, 137, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44sq4"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(69, 137, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrpii"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(86, 137, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h86oo"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(1, 154, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0d07g"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(18, 154, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jf7ol"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(35, 154, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uld3x"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(52, 154, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2huh0"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(69, 154, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpepm"]
+atlas = ExtResource("1_vmxm4")
+region = Rect2(86, 154, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umtkn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqprm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_vmxm4")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_8pawo")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_umtkn")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ayji6")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_44sq4")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_nrpii")
+}],
+"loop": false,
+"name": &"destroyed",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_h86oo")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_0d07g")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_jf7ol")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_uld3x")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_2huh0")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_wpepm")
+}],
+"loop": false,
+"name": &"destroyed_by_boss",
+"speed": 50.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vmxm4"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8pawo"]
+size = Vector2(14, 14)
+
+[node name="Chest" type="StaticBody2D" unique_id=1893971387]
+z_index = 2
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_8pawo")
+content = ""
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1968456986]
+sprite_frames = SubResource("SpriteFrames_umtkn")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1007126541]
+visible = false
+shape = SubResource("RectangleShape2D_vmxm4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=646184303]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1341760411]
+visible = false
+shape = SubResource("RectangleShape2D_8pawo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=404736479]
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://duuotudwlt3ec"]
+
+[ext_resource type="Texture2D" uid="uid://doe4mljtu2tyf" path="res://graphics/objects/power-ups/87958.png" id="1_2020t"]
+[ext_resource type="Texture2D" uid="uid://bta7qwo31t6wo" path="res://graphics/objects/bombs/explosion.png" id="2_h86oo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhssa"]
+atlas = ExtResource("1_2020t")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvq6r"]
+atlas = ExtResource("1_2020t")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h86oo"]
+atlas = ExtResource("2_h86oo")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqols"]
+atlas = ExtResource("2_h86oo")
+region = Rect2(112, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdxy0"]
+atlas = ExtResource("2_h86oo")
+region = Rect2(112, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4gig"]
+atlas = ExtResource("2_h86oo")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhv4v"]
+atlas = ExtResource("2_h86oo")
+region = Rect2(112, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ileo2"]
+atlas = ExtResource("2_h86oo")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7ugj"]
+atlas = ExtResource("2_h86oo")
+region = Rect2(128, 16, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_xhssa")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_pvq6r")
+}],
+"loop": true,
+"name": &"default",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_h86oo")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_qqols")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_fdxy0")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_u4gig")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_vhv4v")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ileo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7ugj")
+}],
+"loop": false,
+"name": &"destroyed",
+"speed": 50.0
+}]

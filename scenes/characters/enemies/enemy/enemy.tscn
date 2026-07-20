@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://b6g5x7dhoeyq"]
+
+[ext_resource type="Script" uid="uid://d3d1u2m6fcvxm" path="res://scenes/characters/enemies/enemy/enemy.gd" id="1_8ucer"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ucer"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_koij4"]
+resource_local_to_scene = true
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"dead",
+"speed": 50.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"move_down",
+"speed": 50.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"move_left",
+"speed": 50.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"move_right",
+"speed": 50.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"move_up",
+"speed": 50.0
+}]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rvn6g"]
+animation = &"dead"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8ucer"]
+animation = &"move_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gkyfy"]
+animation = &"move_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t2ilc"]
+animation = &"move_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_spauw"]
+animation = &"move_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h8nt2"]
+animation = &"move_up"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_gkyfy"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_8ucer")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_gkyfy")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_t2ilc")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_spauw")
+blend_point_3/pos = Vector2(0, 1)
+blend_point_4/node = SubResource("AnimationNodeAnimation_h8nt2")
+blend_point_4/pos = Vector2(0, -1)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8ucer"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ir6mp"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8ucer"]
+states/Dead/node = SubResource("AnimationNodeAnimation_rvn6g")
+states/Dead/position = Vector2(596, 99.75)
+states/Move/node = SubResource("AnimationNodeBlendSpace2D_gkyfy")
+states/Move/position = Vector2(432.75, 100)
+transitions = ["Start", "Move", SubResource("AnimationNodeStateMachineTransition_8ucer"), "Move", "Dead", SubResource("AnimationNodeStateMachineTransition_ir6mp")]
+graph_offset = Vector2(188, -38)
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gkyfy"]
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_8ucer")
+nodes/StateMachine/position = Vector2(-70, 140)
+node_connections = [&"output", 0, &"StateMachine"]
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1582554726 groups=["Enemies"]]
+collision_layer = 4
+collision_mask = 18
+script = ExtResource("1_8ucer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=661911710]
+shape = SubResource("RectangleShape2D_8ucer")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=973456386]
+collision_layer = 4
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=643077762]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=613571158]
+sprite_frames = SubResource("SpriteFrames_koij4")
+animation = &"move_down"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=685746553]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2062347981]
+tree_root = SubResource("AnimationNodeBlendTree_gkyfy")
+anim_player = NodePath("../AnimationPlayer")
+parameters/StateMachine/Move/blend_position = Vector2(0, 0)
+
+[node name="InvencibilityTimer" type="Timer" parent="." unique_id=738299866]
+one_shot = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

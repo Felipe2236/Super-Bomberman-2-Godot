@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://cggioacjrtdht"]
+
+[ext_resource type="Script" uid="uid://bpn7m0etr8mx5" path="res://scenes/objects/bomb/bomb.gd" id="1_aj2di"]
+[ext_resource type="Texture2D" uid="uid://cx4ikl0k0ttfm" path="res://graphics/objects/bombs/bombs.png" id="3_s3m63"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uil3o"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nu1y8"]
+size = Vector2(15.99, 15.99)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3m63"]
+size = Vector2(18, 18)
+
+[sub_resource type="Animation" id="Animation_gmufi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_s3m63"]
+resource_name = "default"
+length = 1.28
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.64, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_02van"]
+resource_name = "remote"
+length = 1.28
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.64, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_0l2wl"]
+resource_name = "spiked"
+length = 1.28
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.64, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gmufi"]
+_data = {
+&"RESET": SubResource("Animation_gmufi"),
+&"normal": SubResource("Animation_s3m63"),
+&"remote": SubResource("Animation_02van"),
+&"spiked": SubResource("Animation_0l2wl")
+}
+
+[node name="Bomb" type="CharacterBody2D" unique_id=814034061 groups=["PlayerBombs"]]
+collision_layer = 16
+collision_mask = 512
+script = ExtResource("1_aj2di")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=685852741]
+texture = ExtResource("3_s3m63")
+hframes = 4
+vframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=198985546]
+shape = SubResource("RectangleShape2D_uil3o")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1951002408]
+visible = false
+collision_layer = 2048
+collision_mask = 1061
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1144883944]
+shape = SubResource("RectangleShape2D_nu1y8")
+
+[node name="MagnetDetectionArea2D" type="Area2D" parent="." unique_id=1802811121]
+visible = false
+collision_layer = 0
+collision_mask = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MagnetDetectionArea2D" unique_id=908669049]
+shape = SubResource("RectangleShape2D_s3m63")
+debug_color = Color(0.54509807, 0.5647059, 0, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1866632452]
+libraries/ = SubResource("AnimationLibrary_gmufi")
+
+[node name="ExplosionTimer" type="Timer" parent="." unique_id=33123173]
+wait_time = 2.56
+one_shot = true
+
+[node name="ChainExplosion" type="Timer" parent="." unique_id=1567502541]
+wait_time = 0.001
+one_shot = true
+
+[node name="MagnetBounceTimer" type="Timer" parent="." unique_id=850777620]
+wait_time = 0.06
+one_shot = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="MagnetDetectionArea2D" to="." method="_on_magnet_detection_area_2d_2_body_entered"]
+[connection signal="timeout" from="ExplosionTimer" to="." method="_on_explosion_timer_timeout"]
+[connection signal="timeout" from="ChainExplosion" to="." method="_on_chain_explosion_timeout"]
+[connection signal="timeout" from="MagnetBounceTimer" to="." method="_on_magnet_bounce_timer_timeout"]

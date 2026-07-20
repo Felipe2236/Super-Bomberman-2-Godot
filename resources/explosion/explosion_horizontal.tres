@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://j3vbqcu17snx"]
+
+[ext_resource type="Texture2D" uid="uid://bta7qwo31t6wo" path="res://graphics/objects/bombs/explosion.png" id="1_lyfag"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04ln6"]
+atlas = ExtResource("1_lyfag")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01v3t"]
+atlas = ExtResource("1_lyfag")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtrud"]
+atlas = ExtResource("1_lyfag")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdwew"]
+atlas = ExtResource("1_lyfag")
+region = Rect2(80, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jivcl"]
+atlas = ExtResource("1_lyfag")
+region = Rect2(80, 64, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_04ln6")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_01v3t")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_gtrud")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_wdwew")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_jivcl")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_wdwew")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_jivcl")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_wdwew")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_jivcl")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_wdwew")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_gtrud")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_01v3t")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_04ln6")
+}],
+"loop": false,
+"name": &"default",
+"speed": 50.0
+}]

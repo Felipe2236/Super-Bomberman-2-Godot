@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://oaxy7f73jk0i"]
+
+[ext_resource type="Script" uid="uid://u7iyi65q8jms" path="res://scenes/objects/button/button.gd" id="1_h6gsp"]
+[ext_resource type="Texture2D" uid="uid://b32sbiddy1ple" path="res://graphics/levels/tilesets/59912.png" id="2_ut3bw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6gsp"]
+size = Vector2(14, 14)
+
+[node name="Button" type="Node2D" unique_id=198186250]
+script = ExtResource("1_h6gsp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=985757093]
+texture = ExtResource("2_ut3bw")
+region_enabled = true
+region_rect = Rect2(120, 120, 16, 16)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1735550173]
+visible = false
+collision_layer = 256
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1217685166]
+shape = SubResource("RectangleShape2D_h6gsp")
+
+[node name="CooldownTimer" type="Timer" parent="." unique_id=205002596]
+one_shot = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
